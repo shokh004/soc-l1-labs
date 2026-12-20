@@ -6,7 +6,7 @@
 
 ## Summary
 
-A TCP connection from Linux (WSL) to port 23 on the Windows host ended in a **timeout**. The investigation showed that an enabled **Block** rule (`Lab Block SSH and Telnet`) took precedence over an existing **Allow** rule (`LAB Allow 23`) and silently dropped the packets. After the Block rule was disabled, the connection succeeded. The result was confirmed at packet level with Wireshark.
+A TCP connection from Linux (WSL) to port 23 on the Windows host ended in a **timeout**. The investigation showed that an enabled **Block** rule (`Lab Block SSH and Telnet`) took precedence over an existing **Allow** rule (`Lab Allow 23`) and silently dropped the packets. After the Block rule was disabled, the connection succeeded. The result was confirmed at packet level with Wireshark.
 
 ## Environment
 
@@ -40,10 +40,10 @@ A TCP connection from Linux (WSL) to port 23 on the Windows host ended in a **ti
 
 ## Root cause
 
-When both an Allow and a Block rule are enabled for the same port, Windows Firewall applies the **Block** rule. `LAB Allow 23` existed, but `Lab Block SSH and Telnet` still blocked inbound connections to port 23.
+When both an Allow and a Block rule are enabled for the same port, Windows Firewall applies the **Block** rule. `Lab Allow 23` existed, but `Lab Block SSH and Telnet` still blocked inbound connections to port 23.
 
 ![Both rules enabled](images/fig3-rules.png)
-*Figure 3. Both rules are enabled: `Lab Block SSH and Telnet` (Block) and `LAB Allow 23` (Allow). The Block rule wins.*
+*Figure 3. Both rules are enabled: `Lab Block SSH and Telnet` (Block) and `Lab Allow 23` (Allow). The Block rule wins.*
 
 ## Fix
 
